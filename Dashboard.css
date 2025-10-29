@@ -1,0 +1,608 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* Color Palette */
+:root {
+    --primary-blue: #007bff;
+    --light-blue: #e6f2ff;
+    --text-dark: #333;
+    --text-medium: #666;
+    --text-light: #999;
+    --bg-light: #f8f9fa;
+    --card-bg: #ffffff;
+    --border-light: #eee;
+    --shadow-light: rgba(0, 0, 0, 0.05);
+    --shadow-medium: rgba(0, 0, 0, 0.08);
+
+    --tag-utility-bill: #007bff;
+    --tag-identity-document: #28a745;
+    --tag-medical-record: #dc3545;
+    --tag-invoice-receipt: #ffc107;
+    --tag-education: #17a2b8;
+    --tag-contract: #6f42c1;
+    --tag-tax-document: #fd7e14;
+    --tag-bank-statement: #20c997;
+    --tag-resume: #e83e8c;
+    --tag-notes-drafts: #6c757d;
+    --tag-uncategorized: #343a40;
+    --tag-due-soon: #dc3545;
+    --tag-date-default: #6c757d;
+    --tag-ai: #6f42c1;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.cognivault-logo {
+    height: 36px;
+    width: 36px;
+    border-radius: 8px;
+    background-color: var(--primary-blue);
+}
+
+.logo-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--text-dark);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-medium);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.nav-link.active, .nav-link:hover {
+    color: var(--primary-blue);
+    background-color: var(--light-blue);
+}
+
+.search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-input {
+    width: 300px;
+    padding: 10px 15px 10px 40px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    color: var(--text-medium);
+    pointer-events: none;
+}
+
+.user-profile-menu {
+    position: relative;
+}
+
+.user-profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.user-profile-trigger:hover {
+    background-color: #f0f2f5;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary-blue);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.user-name-display {
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--text-dark);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--shadow-medium);
+    width: 160px;
+    z-index: 1000;
+    padding: 8px 0;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    color: #dc3545;
+    text-decoration: none;
+    transition: background 0.2s;
+    font-weight: 500;
+}
+
+.logout-btn:hover {
+    background-color: var(--bg-light);
+}
+
+/* Main content */
+.dashboard-main {
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.welcome-section h1 {
+    font-size: 2.2rem;
+    color: var(--text-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin-bottom: 5px;
+}
+
+.welcome-section p {
+    font-size: 1.1rem;
+    color: var(--text-medium);
+    margin: 0;
+}
+
+/* Stats */
+.stats-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px var(--shadow-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.stat-content h3 {
+    font-size: 0.95rem;
+    color: var(--text-medium);
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.stat-icon-container {
+    background-color: rgba(0, 123, 255, 0.1);
+    padding: 12px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-card:nth-child(2) .stat-icon-container { background-color: rgba(40, 167, 69, 0.1); color: #28a745; }
+.stat-card:nth-child(3) .stat-icon-container { background-color: rgba(255, 193, 7, 0.1); color: #ffc107; }
+.stat-card:nth-child(4) .stat-icon-container { background-color: rgba(111, 66, 193, 0.1); color: #6f42c1; }
+
+/* Document Section */
+.document-list-section {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px var(--shadow-light);
+}
+
+.document-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.document-list-header h2 {
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+}
+
+.document-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.filter-sort-group {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-dropdown, .sort-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 8px 12px;
+    background-color: var(--card-bg);
+    cursor: pointer;
+    transition: border-color 0.2s;
+    font-size: 0.9rem;
+}
+
+.filter-dropdown:hover, .sort-dropdown:hover {
+    border-color: var(--primary-blue);
+}
+
+.filter-dropdown .icon, .sort-dropdown .icon {
+    margin-right: 8px;
+    color: var(--text-medium);
+}
+
+.filter-select, .sort-select {
+    border: none;
+    background-color: transparent;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    padding-right: 20px;
+}
+
+.filter-select:focus, .sort-select:focus {
+    outline: none;
+}
+
+.view-toggle {
+    display: flex;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.view-btn {
+    background-color: var(--card-bg);
+    border: none;
+    padding: 10px 12px;
+    cursor: pointer;
+    color: var(--text-medium);
+    transition: background-color 0.2s, color 0.2s;
+    font-size: 1rem;
+}
+
+.view-btn:first-child {
+    border-right: 1px solid var(--border-light);
+}
+
+.view-btn.active {
+    background-color: var(--primary-blue);
+    color: #fff;
+}
+
+.view-btn:hover:not(.active) {
+    background-color: var(--bg-light);
+}
+
+/* === ✅ CORRECTED DOCUMENT LIST STYLES === */
+/* These styles create the card layout. */
+.document-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.document-item {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.document-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px var(--shadow-medium);
+}
+
+.doc-icon-large {
+    font-size: 1.8rem;
+    color: var(--primary-blue);
+    margin-top: 3px;
+}
+
+.doc-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.doc-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-dark);
+}
+
+.doc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.doc-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 15px;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.icon-mr {
+    margin-right: 4px;
+}
+
+/* Find this existing rule and replace it with the code below */
+
+.doc-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 15px;
+    color: #FFFFFF; /* White text */
+    background-color: #000000; /* Black background */
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.doc-tag.tag-date {
+    background-color: var(--date-default);
+    color: var(--text-dark);
+    font-weight: 500;
+    border: 1px solid var(--border-light);
+}
+
+.doc-tag.tag-due-soon {
+    background-color: #ffebe9;
+    color: var(--tag-due-soon);
+    border: 1px solid var(--tag-due-soon);
+    font-weight: 700;
+}
+
+.doc-date {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 5px;
+}
+
+.empty-docs-message {
+    padding: 40px;
+    font-size: 1.1rem;
+    color: var(--text-medium);
+    text-align: center;
+    width: 100%;
+    grid-column: 1 / -1; /* Make it span all columns if grid is active */
+}
+
+/* NOTE: All of the old, conflicting table styles have been removed. */
+
+/* -- Add this to the end of Dashboard.css -- */
+
+/* -- Add this to the end of Dashboard.css -- */
+
+/* Makes stat cards clickable and adds a hover effect */
+.stat-card.clickable {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card.clickable:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px var(--shadow-medium);
+}
+
+/* Adds a blue outline to the active filter card */
+.stat-card.active-filter {
+    outline: 3px solid var(--primary-blue);
+    outline-offset: -3px;
+}
+
+/* ✅ THIS RESTORES YOUR HORIZONTAL GRID LAYOUT */
+.document-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+/* Styles for the new category view */
+.category-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.category-card {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.category-card h3 {
+    margin-top: 0;
+    color: var(--text-dark);
+}
+
+.category-card p {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin: 0;
+}
+
+/* Dashboard.css */
+
+/* NEW: Styles to make document cards clickable links */
+
+/* 1. Reset link styles to not interfere with card design */
+.document-link-wrapper {
+    text-decoration: none; /* Removes underline */
+    color: inherit;      /* Ensures text color is inherited from parent */
+    display: block;      /* Makes the link fill the grid area */
+}
+
+/* 2. Add a pointer cursor to the item itself for better UX */
+.document-item {
+    /* ... (keep all existing styles for document-item) ... */
+    cursor: pointer;
+}
+
+/* Dashboard.css */
+
+/* Add this to the existing .document-item rule */
+.document-item {
+    /* ... (keep all existing styles) ... */
+    position: relative; /* This is crucial for positioning the icon */
+}
+
+/* New styles for the delete icon */
+.delete-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1rem;
+    color: var(--text-light);
+    cursor: pointer;
+    z-index: 2; /* Ensures it's on top */
+    padding: 5px; /* Makes it easier to click */
+    border-radius: 50%;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.delete-icon:hover {
+    color: #dc3545; /* Red color on hover */
+    background-color: #fbebee;
+}
+
+.category-card {
+    background-color: #000; /* Black background */
+    color: #fff;            /* White text for contrast */
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle border for definition */
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.category-card h3 {
+    margin-top: 0;
+    font-size: 1.2em;
+    font-weight: 600;
+    color: #fff; /* Ensure heading is white */
+}
+
+.category-card p {
+    margin-bottom: 0;
+    font-size: 0.9em;
+    color: #ccc; /* Slightly lighter text for description */
+}
+
+/* You might already have a .category-list, ensure it uses grid for layout */
+.category-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
